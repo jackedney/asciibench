@@ -1,6 +1,8 @@
 import logging
 import threading
 
+import logfire
+
 from asciibench.common.config import Settings
 
 logger = logging.getLogger(__name__)
@@ -44,8 +46,6 @@ def init_logfire(settings: Settings) -> bool:
             return False
 
         try:
-            import logfire
-
             logfire.configure(
                 token=settings.logfire.token,
                 service_name=settings.logfire.service_name,
